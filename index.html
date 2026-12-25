@@ -977,7 +977,7 @@
                 }
                 return;
             }
-
+            saveVisitorName(cleanName);
             if (isOpened) return;
             isOpened = true;
 
@@ -1112,6 +1112,22 @@
                 launchFirework(cw * 0.7, ch * 0.22, false, 'ring');
             }, 350);
         };
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzrUalJOGpD3GXwTR6mVoYAZ5nyt8RsePdkofALMiZ6FyACO1BVn4kmeEM2RpNpXdsv5A/exec";
+
+function saveVisitorName(visitorName) {
+  if (!visitorName) return;
+  try {
+    const formData = new FormData();
+    formData.append("name", visitorName);
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData
+    });
+  } catch (err) {
+    console.log("Log error:", err);
+  }
+}
     </script>
 </body>
 </html>
